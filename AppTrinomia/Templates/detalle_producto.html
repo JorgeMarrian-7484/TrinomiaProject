@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalle de Prenda - {{ producto.tipo_prenda }}</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #111;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h1 {
+            margin-top: 0;
+            color: #4CAF50;
+        }
+        img.qr {
+            display: block;
+            margin: 20px auto;
+            width: 200px;
+        }
+        p {
+            font-size: 1.1rem;
+        }
+        a.back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        a.back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ producto.tipo_prenda }}</h1>
+        <p><strong>ID único:</strong> {{ producto.id_unico }}</p>
+        <p><strong>Accesorio:</strong> {{ producto.accesorio|default:"Ninguno" }}</p>
+        <p><strong>Material:</strong> {{ producto.material }}</p>
+        {% if producto.qr_imagen %}
+            <img src="{{ producto.qr_imagen.url }}" alt="QR de {{ producto.tipo_prenda }}" class="qr" />
+        {% endif %}
+        <a href="{% url 'index' %}" class="back">← Volver al inicio</a>
+    </div>
+</body>
+</html>

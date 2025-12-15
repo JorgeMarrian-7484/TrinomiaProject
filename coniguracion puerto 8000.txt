@@ -1,0 +1,5 @@
+luego de confiurar en isual studio el puerto 8000 y dejarlo publico
+en ngrok escribimos:
+ngrok http 8000
+
+esto crea un tuunel de acceso que permite entrar con cualquier red a la pagina
